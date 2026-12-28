@@ -35,10 +35,15 @@ async function loadGifts() {
     .order('day');
 
   if (error) {
-    grid.innerHTML = '<p>Не удалось загрузить подарки. Попробуй позже.</p>';
-    console.error(error);
-    return;
-  }
+  grid.innerHTML = `
+    <p style="color:#ff9999">
+      Ошибка загрузки:<br>
+      ${error.message}
+    </p>
+  `;
+  console.error(error);
+  return;
+}
 
   renderGifts(data || []);
 }
