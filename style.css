@@ -186,3 +186,98 @@ footer {
   }
 }
 ```
+/* CHRISTMAS TREE */
+
+.christmas-scene {
+  text-align: center;
+  margin: 35px auto 55px;
+  position: relative;
+}
+
+.tree {
+  position: relative;
+  width: 260px;
+  height: 330px;
+  margin: 0 auto;
+}
+
+.tree-layer {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  background: linear-gradient(110deg, #173b32, #245c43, #102d26);
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+  filter: drop-shadow(0 5px 8px #0008);
+}
+
+.layer-1 {
+  top: 65px;
+  width: 135px;
+  height: 125px;
+}
+
+.layer-2 {
+  top: 125px;
+  width: 195px;
+  height: 145px;
+}
+
+.layer-3 {
+  top: 190px;
+  width: 260px;
+  height: 140px;
+}
+
+.tree-trunk {
+  position: absolute;
+  width: 35px;
+  height: 35px;
+  background: #65432d;
+  bottom: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.star {
+  position: absolute;
+  top: 5px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: #f5d58c;
+  font-size: 45px;
+  text-shadow: 0 0 20px #f5d58c;
+  animation: starGlow 2s infinite alternate;
+  z-index: 3;
+}
+
+.tree-lights {
+  position: absolute;
+  top: 115px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 200px;
+  color: #f5d58c;
+  font-size: 19px;
+  line-height: 65px;
+  text-shadow: 0 0 12px #f5d58c;
+  z-index: 4;
+  animation: lightsGlow 1.5s infinite alternate;
+}
+
+.tree-caption {
+  margin-top: 25px;
+  color: #e8c98c;
+  font-family: 'Playfair Display', serif;
+  font-size: 17px;
+  font-style: italic;
+}
+
+@keyframes starGlow {
+  from { opacity: .7; }
+  to { opacity: 1; text-shadow: 0 0 30px #f5d58c; }
+}
+
+@keyframes lightsGlow {
+  from { opacity: .55; }
+  to { opacity: 1; }
+}
