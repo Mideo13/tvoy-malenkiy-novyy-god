@@ -312,84 +312,126 @@ footer {
   }
 }
 ```css
-/* PRESENT BOXES */
+/* REALISTIC CHRISTMAS PRESENTS */
 
 .presents-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 30px 18px;
-  padding: 20px 8px;
+  gap: 38px 20px;
+  padding: 35px 10px;
 }
 
 .gift-card {
   position: relative;
-  min-height: 155px;
-  border: none;
+  min-height: 165px;
+  padding: 0 0 8px;
+  background: transparent !important;
+  border: none !important;
   border-radius: 0;
-  background: transparent;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: flex-end;
-  gap: 8px;
+  gap: 9px;
   overflow: visible;
-  padding-bottom: 5px;
   transition: transform .3s ease;
 }
 
 .gift-card:not(:disabled):hover {
   transform: translateY(-7px);
-  border-color: transparent;
 }
 
 .gift-icon {
   position: relative;
-  width: 105px;
+  display: block;
+  width: 112px;
   height: 85px;
-  margin-bottom: 0;
+  margin: 0 0 5px;
   font-size: 0;
-  background: linear-gradient(135deg, #a83242, #711d2b);
-  border: 1px solid #d5a35b;
+  border: none;
+  border-radius: 4px;
+  background:
+    linear-gradient(
+      90deg,
+      transparent 42%,
+      #e8c98c 42%,
+      #f8e5b5 53%,
+      #c69b54 53%,
+      transparent 62%
+    ),
+    linear-gradient(145deg, #c44c51, #8b2635);
+  box-shadow:
+    0 12px 18px #0007,
+    inset 0 -7px 10px #0003,
+    inset 0 3px 5px #ffffff30;
+  border-bottom: 4px solid #70202b;
   border-radius: 5px;
-  box-shadow: 0 9px 18px #0006;
+  z-index: 1;
 }
 
 .gift-icon::before {
   content: "";
   position: absolute;
-  width: 17px;
-  height: 100%;
-  left: 44px;
-  top: 0;
-  background: linear-gradient(90deg, #d6ad63, #f8df9b, #b8883c);
+  width: 120%;
+  height: 17px;
+  left: -10%;
+  top: -13px;
+  border-radius: 4px;
+  background: linear-gradient(
+    180deg,
+    #f6e2ac,
+    #c69b54
+  );
+  box-shadow: 0 3px 5px #0005;
 }
 
 .gift-icon::after {
-  content: "♛";
+  content: "🎀";
   position: absolute;
-  top: -34px;
-  left: 32px;
-  font-size: 36px;
-  color: #e8c98c;
-  text-shadow: 0 2px 8px #0008;
+  top: -48px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 39px;
+  filter: drop-shadow(0 3px 3px #0005);
 }
 
 .gift-card:nth-child(3n+2) .gift-icon {
-  background: linear-gradient(135deg, #28634b, #123a2c);
+  background:
+    linear-gradient(
+      90deg,
+      transparent 42%,
+      #e8c98c 42%,
+      #f8e5b5 53%,
+      #c69b54 53%,
+      transparent 62%
+    ),
+    linear-gradient(145deg, #34795a, #17402e);
+  border-bottom-color: #102e22;
 }
 
 .gift-card:nth-child(3n) .gift-icon {
-  background: linear-gradient(135deg, #b28a43, #755323);
+  background:
+    linear-gradient(
+      90deg,
+      transparent 42%,
+      #f6e2ac 42%,
+      #fff0c8 53%,
+      #c69b54 53%,
+      transparent 62%
+    ),
+    linear-gradient(145deg, #d1a64e, #936625);
+  border-bottom-color: #73501d;
 }
 
 .gift-card:nth-child(4n) .gift-icon {
-  width: 90px;
+  width: 92px;
   height: 72px;
 }
 
 .gift-day {
   color: #f1d7a3;
   font-size: 13px;
+  font-weight: 700;
 }
 
 .gift-status {
@@ -398,34 +440,24 @@ footer {
 }
 
 .gift-card.locked {
-  opacity: .8;
+  opacity: .85;
 }
 
 .gift-card.completed .gift-icon {
-  background: linear-gradient(135deg, #496d53, #23422f);
+  filter: brightness(.8);
 }
 
 .gift-card.completed .gift-icon::after {
-  content: "✓";
-  color: #fff0c7;
+  content: "✨";
 }
 
 @media (max-width: 380px) {
   .presents-grid {
-    gap: 25px 10px;
+    gap: 35px 10px;
   }
 
   .gift-icon {
-    width: 90px;
+    width: 95px;
     height: 75px;
   }
-
-  .gift-icon::before {
-    left: 37px;
-  }
-
-  .gift-icon::after {
-    left: 27px;
-  }
 }
-```
