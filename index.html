@@ -1,4 +1,3 @@
-```html
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -11,15 +10,13 @@
   <script src="config.js"></script>
 </head>
 <body>
-  <div class="snow" aria-hidden="true"></div>
-
+  <div class="snow"></div>
   <main class="container">
     <header>
       <p class="eyebrow">01 — 14 января</p>
       <h1>Твой маленький<br><span>Новый год</span></h1>
       <p class="subtitle">14 маленьких сюрпризов. По одному каждый день.</p>
     </header>
-
     <section class="gifts">
       <div class="section-heading">
         <h2>Твои подарки</h2>
@@ -27,64 +24,8 @@
       </div>
       <div class="gift-grid" id="giftGrid"></div>
     </section>
-
     <footer>С любовью, для тебя ♡</footer>
   </main>
-
-  <script>
-    <script src="app.js"></script>;
-    const TOTAL = 14;
-    const KEY = 'little-new-year-progress';
-
-    function getProgress() {
-      try {
-        return JSON.parse(localStorage.getItem(KEY)) || [];
-      } catch {
-        return [];
-      }
-    }
-
-    function render() {
-      const now = Date.now();
-      const elapsed = Math.floor((now - START.getTime()) / 86400000) + 1;
-      const available = Math.max(0, Math.min(TOTAL, elapsed));
-      const completed = getProgress();
-      const grid = document.getElementById('giftGrid');
-
-      grid.innerHTML = '';
-
-      for (let day = 1; day <= TOTAL; day++) {
-        const done = completed.includes(day);
-        const locked = day > available;
-
-        const card = document.createElement('button');
-        card.className = 'gift-card' +
-          (done ? ' completed' : '') +
-          (locked ? ' locked' : '');
-
-        card.disabled = locked;
-
-        card.innerHTML = `
-          <span class="gift-icon">${done ? '✓' : locked ? '🔒' : '🎁'}</span>
-          <span class="gift-day">День ${day}</span>
-          <span class="gift-status">${done ? 'Открыт' : locked ? 'Скоро' : 'Ждёт тебя'}</span>
-        `;
-
-        if (!locked) {
-          card.addEventListener('click', () => {
-            alert('Скоро здесь появится твоя загадка ♡');
-          });
-        }
-
-        grid.appendChild(card);
-      }
-
-      document.getElementById('progress').textContent =
-        `${completed.length} / ${TOTAL}`;
-    }
-
-    render();
-  </script>
+  <script src="app.js"></script>
 </body>
 </html>
-```
