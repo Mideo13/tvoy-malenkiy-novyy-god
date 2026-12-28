@@ -191,13 +191,12 @@ footer {
 .christmas-scene {
   text-align: center;
   margin: 35px auto 55px;
-  position: relative;
 }
 
 .tree {
   position: relative;
-  width: 260px;
-  height: 330px;
+  width: 290px;
+  height: 350px;
   margin: 0 auto;
 }
 
@@ -205,64 +204,97 @@ footer {
   position: absolute;
   left: 50%;
   transform: translateX(-50%);
-  background: linear-gradient(110deg, #173b32, #245c43, #102d26);
-  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+  background: linear-gradient(
+    100deg,
+    #102d25 0%,
+    #236044 45%,
+    #174431 75%,
+    #0d281f 100%
+  );
+  border-radius: 48% 48% 12% 12%;
+  clip-path: polygon(
+    50% 0,
+    60% 19%,
+    75% 28%,
+    66% 32%,
+    91% 55%,
+    78% 57%,
+    100% 83%,
+    0 83%,
+    22% 57%,
+    9% 55%,
+    34% 32%,
+    25% 28%,
+    40% 19%
+  );
   filter: drop-shadow(0 5px 8px #0008);
 }
 
 .layer-1 {
-  top: 65px;
-  width: 135px;
-  height: 125px;
+  top: 45px;
+  width: 115px;
+  height: 130px;
 }
 
 .layer-2 {
-  top: 125px;
-  width: 195px;
-  height: 145px;
+  top: 105px;
+  width: 190px;
+  height: 150px;
 }
 
 .layer-3 {
-  top: 190px;
-  width: 260px;
-  height: 140px;
+  top: 175px;
+  width: 270px;
+  height: 155px;
 }
 
 .tree-trunk {
   position: absolute;
   width: 35px;
   height: 35px;
-  background: #65432d;
-  bottom: -10px;
+  background: linear-gradient(90deg, #51321f, #91603b, #51321f);
+  bottom: -5px;
   left: 50%;
   transform: translateX(-50%);
 }
 
 .star {
   position: absolute;
-  top: 5px;
+  top: 0;
   left: 50%;
   transform: translateX(-50%);
   color: #f5d58c;
-  font-size: 45px;
+  font-size: 42px;
   text-shadow: 0 0 20px #f5d58c;
+  z-index: 5;
   animation: starGlow 2s infinite alternate;
-  z-index: 3;
 }
 
-.tree-lights {
+.ornament {
   position: absolute;
-  top: 115px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 200px;
-  color: #f5d58c;
-  font-size: 19px;
-  line-height: 65px;
-  text-shadow: 0 0 12px #f5d58c;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
   z-index: 4;
-  animation: lightsGlow 1.5s infinite alternate;
+  box-shadow: 0 0 12px currentColor;
 }
+
+.red {
+  background: #c94d4d;
+  color: #c94d4d;
+}
+
+.gold {
+  background: #f5d58c;
+  color: #f5d58c;
+}
+
+.ornament-1 { top: 125px; left: 125px; }
+.ornament-2 { top: 165px; left: 85px; }
+.ornament-3 { top: 190px; right: 85px; }
+.ornament-4 { top: 235px; left: 55px; }
+.ornament-5 { top: 255px; left: 140px; }
+.ornament-6 { top: 225px; right: 45px; }
 
 .tree-caption {
   margin-top: 25px;
@@ -274,10 +306,8 @@ footer {
 
 @keyframes starGlow {
   from { opacity: .7; }
-  to { opacity: 1; text-shadow: 0 0 30px #f5d58c; }
-}
-
-@keyframes lightsGlow {
-  from { opacity: .55; }
-  to { opacity: 1; }
+  to {
+    opacity: 1;
+    text-shadow: 0 0 30px #f5d58c;
+  }
 }
