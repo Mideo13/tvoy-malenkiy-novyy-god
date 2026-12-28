@@ -1,0 +1,90 @@
+```html
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101a24">
+  <title>Твой маленький Новый год</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+</head>
+<body>
+  <div class="snow" aria-hidden="true"></div>
+
+  <main class="container">
+    <header>
+      <p class="eyebrow">01 — 14 января</p>
+      <h1>Твой маленький<br><span>Новый год</span></h1>
+      <p class="subtitle">14 маленьких сюрпризов. По одному каждый день.</p>
+    </header>
+
+    <section class="gifts">
+      <div class="section-heading">
+        <h2>Твои подарки</h2>
+        <span id="progress">0 / 14</span>
+      </div>
+      <div class="gift-grid" id="giftGrid"></div>
+    </section>
+
+    <footer>С любовью, для тебя ♡</footer>
+  </main>
+
+  <script>
+    const START = new Date('2027-01-01T00:00:00+08:00');
+    const TOTAL = 14;
+    const KEY = 'little-new-year-progress';
+
+    function getProgress() {
+      try {
+        return JSON.parse(localStorage.getItem(KEY)) || [];
+      } catch {
+        return [];
+      }
+    }
+
+    function render() {
+      const now = Date.now();
+      const elapsed = Math.floor((now - START.getTime()) / 86400000) + 1;
+      const available = Math.max(0, Math.min(TOTAL, elapsed));
+      const completed = getProgress();
+      const grid = document.getElementById('giftGrid');
+
+      grid.innerHTML = '';
+
+      for (let day = 1; day <= TOTAL; day++) {
+        const done = completed.includes(day);
+        const locked = day > available;
+
+        const card = document.createElement('button');
+        card.className = 'gift-card' +
+          (done ? ' completed' : '') +
+          (locked ? ' locked' : '');
+
+        card.disabled = locked;
+
+        card.innerHTML = `
+          <span class="gift-icon">${done ? '✓' : locked ? '🔒' : '🎁'}</span>
+          <span class="gift-day">День ${day}</span>
+          <span class="gift-status">${done ? 'Открыт' : locked ? 'Скоро' : 'Ждёт тебя'}</span>
+        `;
+
+        if (!locked) {
+          card.addEventListener('click', () => {
+            alert('Скоро здесь появится твоя загадка ♡');
+          });
+        }
+
+        grid.appendChild(card);
+      }
+
+      document.getElementById('progress').textContent =
+        `${completed.length} / ${TOTAL}`;
+    }
+
+    render();
+  </script>
+</body>
+</html>
+```
