@@ -1,51 +1,75 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#101a24">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10131c">
   <title>Твой маленький Новый год</title>
   <link rel="stylesheet" href="style.css">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="config.js"></script>
+  <script defer src="app.js"></script>
 </head>
 <body>
-  <div class="snow"></div>
-  <main class="container">
-    <header>
-      <p class="eyebrow">01 — 14 января</p>
-      <h1>Твой маленький<br><span>Новый год</span></h1>
-      <p class="subtitle">14 маленьких сюрпризов. По одному каждый день.</p>
-    </header>
-    <section class="christmas-scene">
-  <div class="tree">
-    <div class="star">★</div>
+  <div class="snow" aria-hidden="true"></div>
+  <header class="hero">
+    <div class="eyebrow">МАЛЕНЬКОЕ НОВОГОДНЕЕ ЧУДО</div>
+    <h1>Твой маленький<br><span>Новый год</span></h1>
+    <p class="hero-text">14 дней. 14 маленьких сюрпризов.<br>И всё это — только для тебя.</p>
+    <div class="hero-date">01 — 14 января</div>
+  </header>
 
-    <div class="tree-layer layer-1"></div>
-    <div class="tree-layer layer-2"></div>
-    <div class="tree-layer layer-3"></div>
+  <main class="main-wrap">
+    <section class="christmas-scene" aria-label="Новогодняя ёлка">
+      <div class="tree">
+        <div class="star">✦</div>
+        <div class="tree-layer layer-1"></div>
+        <div class="tree-layer layer-2"></div>
+        <div class="tree-layer layer-3"></div>
+        <i class="ornament red ornament-1"></i><i class="ornament gold ornament-2"></i>
+        <i class="ornament gold ornament-3"></i><i class="ornament red ornament-4"></i>
+        <i class="ornament gold ornament-5"></i><i class="ornament red ornament-6"></i>
+        <div class="tree-trunk"></div>
+      </div>
+      <p class="tree-caption">Твои маленькие чудеса уже ждут тебя</p>
+    </section>
 
-    <div class="ornament red ornament-1"></div>
-    <div class="ornament gold ornament-2"></div>
-    <div class="ornament gold ornament-3"></div>
-    <div class="ornament red ornament-4"></div>
-    <div class="ornament gold ornament-5"></div>
-    <div class="ornament red ornament-6"></div>
+    <section class="gifts-section">
+      <div class="section-heading">
+        <div><div class="eyebrow">КАЛЕНДАРЬ СЮРПРИЗОВ</div><h2>Твои подарки</h2></div>
+        <div class="progress-pill" id="progress">0 / 14</div>
+      </div>
+      <div class="gift-grid" id="giftGrid"><p class="loading">Загружаем маленькие чудеса…</p></div>
+    </section>
+    <footer>Сделано с любовью специально для тебя <span>♥</span></footer>
+  </main>
 
-    <div class="tree-trunk"></div>
+  <div class="modal hidden" id="giftModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <button class="close-button" id="closeModal" aria-label="Закрыть">×</button>
+      <div class="modal-kicker" id="modalKicker">МАЛЕНЬКАЯ ЗАГАДКА</div>
+      <h2 id="modalTitle">Твой сюрприз</h2>
+      <p class="riddle" id="riddleText"></p>
+      <form id="answerForm">
+        <label for="answerInput">Как думаешь, что это?</label>
+        <input id="answerInput" type="text" autocomplete="off" placeholder="Твой ответ…" required>
+        <button class="primary-button" type="submit" id="answerButton">Проверить ответ</button>
+      </form>
+      <p class="feedback" id="answerFeedback" aria-live="polite"></p>
+      <div class="revealed hidden" id="revealedBlock">
+        <p>Ты угадала! Вот маленькая подсказка к подарку ✨</p>
+        <img id="fragmentImage" alt="Фрагмент сюрприза">
+      </div>
+    </div>
   </div>
 
-  <p class="tree-caption">Твои маленькие чудеса ждут тебя</p>
-</section>
-    <section class="gifts">
-      <div class="section-heading">
-        <h2>Твои подарки</h2>
-        <span id="progress">0 / 14</span>
-      </div>
-      <div class="gift-grid presents-grid" id="giftGrid"></div>
-    </section>
-    <footer>С любовью, для тебя ♡</footer>
-  </main>
-  <script src="app.js"></script>
+  <section class="final-screen hidden" id="finalScreen">
+    <div class="final-card">
+      <div class="eyebrow">ВСЕ 14 ЧУДЕС ОТКРЫТЫ</div>
+      <h2>Это всё для тебя ♥</h2>
+      <p>Пусть в новом году у тебя будет как можно больше поводов улыбаться. Спасибо, что ты есть. Я очень тебя люблю!</p>
+      <div class="final-gallery" id="finalGallery"></div>
+    </div>
+  </section>
 </body>
 </html>
