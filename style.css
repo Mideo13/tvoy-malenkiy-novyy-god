@@ -95,3 +95,13 @@ body {
   .tree-caption { margin-top: 250px; max-width: calc(100% - 24px); }
   .gifts-section { padding: 22px 12px 30px; border-radius: 20px; }
 }
+/* Уменьшенная зимняя сцена на телефонах */
+@media (max-width: 600px) {
+  body {
+    background-size: 100% auto;
+    background-position: center top;
+    background-repeat: no-repeat;
+    background-attachment: scroll;
+    background-color: #0b1020;
+  }
+}
